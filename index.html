@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<title>Film Room · Ends United</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="format-detection" content="telephone=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data: https://www.googleapis.com https://lh3.googleusercontent.com https://eu-film-room.b-cdn.net; media-src 'self' blob: https://www.googleapis.com https://eu-film-room.b-cdn.net; connect-src 'self' https://www.googleapis.com https://eu-film-room.b-cdn.net; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Film Room">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=2026122465150">
+<link rel="manifest" href="site.webmanifest">
+</head>
+<body>
+
+<main id="home">
+  <header>
+    <img src="img/eu-globe.png" alt="Ends United" width="132" height="62">
+    <h1>Film Room</h1>
+    <p id="setname" role="status"></p>
+  </header>
+  <div id="films"></div>
+  <label class="open" id="opener"><input type="file" id="file" accept="video/*,.mp4,.mov,.m4v"><b>Open a video</b><span>From this device, or Google Drive in the Files app.</span></label>
+  <form id="drive" class="open" hidden><label for="link"><b>Open a Google Drive link</b><span>A video or a whole folder.</span></label><input id="link" type="url" inputmode="url" autocomplete="off" placeholder="Paste the link"><button class="btn now">Open</button></form>
+  <p id="oops" role="alert" hidden></p>
+</main>
+
+<section id="player" hidden aria-label="Film player">
+  <canvas id="screen"></canvas>
+  <canvas id="ink"></canvas>
+  <div id="touch"></div>
+  <p id="wait" hidden>Loading the film</p>
+
+  <div id="top" class="ui">
+    <button id="back" class="btn" aria-label="Back to the games"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div id="name"><b></b><span></span></div>
+    <button id="fit" class="btn text" hidden>Fit</button>
+    <button id="get" class="btn" aria-label="Save this play as a clip"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M5 19.500h14"/></svg></button>
+    <button id="star" class="btn" aria-label="Star this play" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg></button>
+    <button id="sound" class="btn" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <button id="full" class="btn" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+
+  <div id="bottom" class="ui">
+    <div id="deck">
+      <div id="bar" role="slider" tabindex="0" aria-label="Place in this play"><div id="track"><div id="have"></div><div id="fill"></div></div><div id="range" hidden></div><div id="in" hidden>In</div><div id="out" hidden>Out</div><div id="marks"></div><div id="knob"></div></div>
+      <div id="row">
+        <button id="list" class="btn text">Plays</button>
+        <div class="pair">
+          <button id="prev" class="btn" aria-label="Previous play"><svg viewBox="0 0 24 24"><path d="M18 5.500v13L8.500 12zM6 5.500v13" fill="currentColor"/></svg></button>
+          <button id="next" class="btn" aria-label="Next play"><svg viewBox="0 0 24 24"><path d="M6 5.500v13l9.500-6.500zM18 5.500v13" fill="currentColor"/></svg></button>
+        </div>
+        <button id="loop" class="btn text" aria-pressed="false">Loop</button>
+        <div id="ends" class="pair" role="group" aria-label="Loop markers" hidden><button id="setin" class="btn text">Set in</button><button id="setout" class="btn text">Set out</button></div>
+        <div id="speeds" class="pair" role="group" aria-label="Speed"><button class="btn text" data-speed="0.125">⅛</button><button class="btn text" data-speed="0.25">¼</button><button class="btn text" data-speed="0.5">½</button><button class="btn text" data-speed="1">1×</button></div>
+        <button id="draw" class="btn text" aria-pressed="false">Draw</button>
+      </div>
+      <div id="tools" hidden>
+        <div class="pair kit"><button class="btn" data-tool="pen" aria-label="Pen"><svg viewBox="0 0 24 24"><path d="M4 17c3-9 6-9 7-5s3 4 9-5"/></svg></button><button class="btn" data-tool="arrow" aria-label="Route arrow"><svg viewBox="0 0 24 24"><path d="M4 19C6 11 11 9 19 6M13.500 4.500L19.500 5.800l-3 5.200"/></svg></button><button class="btn" data-tool="ring" aria-label="Ring"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="9" ry="4.500"/></svg></button><button class="btn" data-tool="light" aria-label="Spotlight"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg></button><button class="btn" data-tool="fade" aria-label="Pointer, fades by itself"><svg viewBox="0 0 24 24"><circle cx="17" cy="8" r="3" fill="currentColor"/><path d="M13.500 11.500L11 14M8.500 16.500l-1 1M5 20l-.4.4"/></svg></button></div>
+        <div class="pair inks"><button class="ink" data-ink="#ffffff" aria-label="White"></button><button class="ink" data-ink="#ffd60a" aria-label="Yellow"></button><button class="ink" data-ink="#ff3b30" aria-label="Red"></button><button class="ink" data-ink="#32ade6" aria-label="Blue"></button></div>
+        <div class="pair fixes"><button class="btn" id="undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 010 11h-3"/></svg></button><button class="btn" id="clear" aria-label="Clear this picture"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.500h4V7M7 7l1 13h8l1-13"/></svg></button><button class="btn" id="save" aria-label="Save this picture"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M5 19.500h14"/></svg></button></div>
+        <button id="done" class="btn text now">Done</button>
+      </div>
+    </div>
+    <div id="wheel" aria-label="Wheel. Turn it to move the film">
+      <svg id="dial" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+      <button id="rev" aria-label="Play backwards"><svg viewBox="0 0 24 24"><path d="M17 5.500v13L7 12z" fill="currentColor"/></svg></button>
+      <button id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path class="go" d="M8 5v14l11-7z" fill="currentColor"/><path class="hold" d="M8 5.500v13M16 5.500v13"/></svg></button>
+    </div>
+  </div>
+
+  <aside id="plays" hidden aria-label="Plays">
+    <div id="filter" class="pair" role="group"><button class="btn text" data-show="all">All</button><button class="btn text" data-show="O">Offence</button><button class="btn text" data-show="D">Defence</button><button class="btn text" data-show="star">Marked</button></div>
+    <ol id="rows"></ol>
+  </aside>
+  <div id="clip" class="sheet" role="dialog" aria-label="Save a clip" hidden><div>
+    <b></b><p role="status"></p><div class="line"><i></i></div>
+    <div class="acts"><button id="clipsave" class="btn text now" disabled>Save clip</button><button id="clipclose" class="btn text">Close</button></div>
+  </div></div>
+  <div id="tip" class="sheet" role="dialog" aria-label="Full screen" hidden><div>
+    <b>Full screen on this phone</b>
+    <p>The browser keeps its bars here. Put Film Room on your home screen and it opens with the whole screen:</p>
+    <ol><li>Tap Share in the browser.</li><li>Tap Add to Home Screen.</li><li>Open Film Room from its icon.</li></ol>
+    <button id="gotit" class="btn text now">Got it</button>
+  </div></div>
+</section>
+
+<script src="config.js?v=2026122465150"></script>
+<script src="drive.js?v=2026122465150"></script>
+<script src="engine.js?v=2026122465150"></script>
+<script src="sound.js?v=2026122465150"></script>
+<script src="clip.js?v=2026122465150"></script>
+<script src="app.js?v=2026122465150"></script>
+</body>
+</html>
